@@ -2221,4 +2221,5 @@ counts();
 
 <style>/* equal breathing room above and below the card */#stage{padding-top:14px;box-sizing:border-box}#wrap{max-height:100%!important}</style>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<style>/* guestbook list: header stays put (same spot as the gallery header), only the cards scroll */.wall{overflow:hidden!important;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}.wall>.top{flex:none;width:100%;max-width:1132px}.wall>.wall-in{flex:1 1 auto;min-height:0;width:100%;max-width:none!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-left:max(16px,calc((100% - 1100px)/2),env(safe-area-inset-left,0px));padding-right:max(16px,calc((100% - 1100px)/2),env(safe-area-inset-right,0px))}</style>
 </body></html>
