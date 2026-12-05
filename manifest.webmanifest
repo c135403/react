@@ -1,0 +1,1 @@
+{"name": "Re:Act 카드 갤러리", "short_name": "Re:Act", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "any", "background_color": "#0e0f11", "theme_color": "#0e0f11", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
