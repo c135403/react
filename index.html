@@ -2118,7 +2118,7 @@ function openView(e,fresh){viewE=e;const i=IDX[e.card];lastFocus=document.active
   if(fresh)drawQr($('gvQr'),SAVE_BASE+'#gb-'+enc(e));else{const q=$('gvQr');q.width=q.height=1;}
   $('gvImg').oncontextmenu=fresh?null:(ev=>ev.preventDefault());$('gvImg').draggable=!!fresh;$('gvImg').style.webkitTouchCallout=fresh?'':'none';const bt=$('gvBtns');bt.replaceChildren();
   const B=(t,cls,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(cls)b.className=cls;b.onclick=fn;bt.append(b);return b;};
-  if(fresh){B('방명록 모음 보기','pri',()=>{closeView();go('wall');});B('갤러리로 돌아가기','',()=>{closeView();go('gallery');});}
+  if(fresh){B('방명록 둘러보기','pri',()=>{closeView();go('wall');});B('갤러리로 돌아가기','',()=>{closeView();go('gallery');});}
   else if(isOwner&&e.id){B('삭제','del',()=>askDelete(e));}
   $('gv').classList.add('on');$('gv').setAttribute('aria-hidden','false');setTimeout(()=>$('gvClose').focus({preventScroll:true}),60);}
 // delete asks first, in the page's own dialog
@@ -2222,4 +2222,6 @@ counts();
 <style>/* equal breathing room above and below the card */#stage{padding-top:14px;box-sizing:border-box}#wrap{max-height:100%!important}</style>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 <style>/* guestbook list: header stays put (same spot as the gallery header), only the cards scroll */.wall{overflow:hidden!important;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}.wall>.top{flex:none;width:100%;max-width:1132px}.wall>.wall-in{flex:1 1 auto;min-height:0;width:100%;max-width:none!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-left:max(16px,calc((100% - 1100px)/2),env(safe-area-inset-left,0px));padding-right:max(16px,calc((100% - 1100px)/2),env(safe-area-inset-right,0px))}</style>
+<style>/* guestbook list: title, count, write button and filters stay fixed too; only the card grid scrolls */.wall>.wall-in{display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:0!important}.wall-in>.wall-hd,.wall-in>.adm,.wall-in>.wall-f{flex:none}.wall-in>.wall-f{margin-bottom:0}.wall-in>#wGrid{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-content:start;margin:14px -6px 0;-webkit-mask-image:linear-gradient(transparent 0,#000 18px);mask-image:linear-gradient(transparent 0,#000 18px);padding:18px 6px calc(40px + env(safe-area-inset-bottom,0px))}</style>
+<style>/* after writing: the two choices share the column width evenly */.gv-btns button.pri,.gv-btns button.pri+button{flex:1 1 0;min-width:0;padding-left:12px;padding-right:12px;white-space:nowrap;text-align:center}</style>
 </body></html>

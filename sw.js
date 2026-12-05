@@ -1,4 +1,4 @@
-const CACHE='react-gallery-25eee6d13f';const URLS=["./","index.html","manifest.webmanifest","icon.png"];
+const CACHE='react-gallery-f8feeaeb7e';const URLS=["./","index.html","manifest.webmanifest","icon.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(URLS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
